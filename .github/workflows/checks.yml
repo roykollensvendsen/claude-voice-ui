@@ -56,7 +56,7 @@ jobs:
             # to have been written without care.
             echo "range=${{ github.sha }}" >> "$GITHUB_OUTPUT"
           fi
-      - uses: crate-ci/committed@faeed42f2e10c244533a01525f13c4d8b6ce383f # v1.1.11
+      - uses: crate-ci/committed@02af07ed1d11ad69a96ab75f08c9831a4e2c00da # v1.1.12
         with:
           args: --no-merge-commit
           commits: ${{ steps.range.outputs.range }}
@@ -113,7 +113,7 @@ jobs:
         with:
           node-version: "24"     # runs scripts/structure.ts as it is
           cache: npm
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true
           version: "0.12.13"
@@ -166,7 +166,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0         # the imperative check's tests read history
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: true     # setup-python's own cache covers pip, not uv
           version: "0.12.13"     # pin uv itself
